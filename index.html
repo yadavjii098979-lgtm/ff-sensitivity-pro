@@ -444,18 +444,192 @@
       margin-top: 12px;
       line-height: 1.6;
     }
+
+    /* Live Update Sync Bar */
+    .sync-card {
+      background: #171720;
+      border: 1px solid #303044;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .sync-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sync-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f4f4f6;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-sub {
+      font-size: 11px;
+      color: #9ea0b0;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .sync-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #494964;
+      background: #282838;
+      color: #f4f4f6;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sync-btn:active {
+      opacity: 0.8;
+    }
+
+    .sync-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #282838;
+      font-size: 12px;
+      color: #c9cad6;
+      line-height: 1.45;
+    }
+
+    .new-patch-banner {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid #2e8a55;
+      color: #d1fae5;
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .new-patch-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: none;
+      background: #22c55e;
+      color: #082012;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Creator Tools Collapsible */
+    details.creator-box {
+      background: #171720;
+      border: 1px solid #303040;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    details.creator-box summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: #c9cad6;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.creator-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .creator-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #2a2a38;
+    }
+
+    .creator-help {
+      font-size: 12px;
+      color: #a6a7b8;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .offset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .offset-grid input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #454556;
+      background: #242432;
+      color: #ffffff;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 11px;
+      color: #b4b5c4;
+      margin-bottom: 4px;
+    }
+
+    .btn-sm {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>🔥 FF SENSITIVITY PRO</h1>
-      <p class="subtitle">Version 5 • Complete Pro Tuner</p>
+      <p class="subtitle">Version 6 • Live Patch Auto-Update</p>
       <div class="status-strip" id="versionBadge">
         <span class="status-dot"></span>
-        <span id="versionText">v5 Live • 148 Codes Ready</span>
+        <span id="versionText">v6 Live • Checking Updates...</span>
       </div>
     </header>
+
+    <!-- Live Patch Sync Bar -->
+    <div class="sync-card">
+      <div class="sync-top">
+        <div class="sync-info">
+          <div class="sync-title">🔄 Live Patch: <span id="patchName">Dec 2026 (v6.0)</span></div>
+          <div class="sync-sub" id="patchMeta">Synced: Built-in baseline • Works offline</div>
+        </div>
+        <button type="button" class="sync-btn" onclick="syncPresets(true)">Check Update</button>
+      </div>
+      <div class="sync-note" id="patchNote">Auto-checks presets.json when online so every game update reaches all users.</div>
+      <div class="new-patch-banner" id="newPatchBanner">
+        <span id="newPatchText">New update sensitivity is ready!</span>
+        <button type="button" class="new-patch-btn" onclick="applyLatestPatchNow()">Apply Now</button>
+      </div>
+    </div>
 
     <!-- Mode Slots Card -->
     <div class="card">
@@ -608,8 +782,64 @@
       <p>• Tap <strong>Create Share Card (PNG)</strong> to save or send your setup image to friends on WhatsApp.</p>
     </div>
 
+    <div class="card tips">
+      <h3>📩 Missing Phone or Update Feedback?</h3>
+      <p>If your phone shows a raw code or an update changes aim feel, send a quick report so the creator can update <strong>presets.json</strong> for everyone.</p>
+      <div class="btn-row-2">
+        <button type="button" class="btn btn-dark" onclick="copyFeedbackReport()">Copy Report</button>
+        <button type="button" class="btn btn-outline" id="openFeedbackBtn" style="display:none;" onclick="openFeedbackLink()">Send Report</button>
+      </div>
+      <p id="reportStatus" class="status"></p>
+    </div>
+
+    <details class="creator-box">
+      <summary>
+        <span>🛠️ Creator Tools — Push Update (presets.json)</span>
+        <span>▼</span>
+      </summary>
+      <div class="creator-body">
+        <p class="creator-help">
+          Push updated sensitivity &amp; new phone codes to <strong>all users</strong> by editing values below, tapping <strong>Download presets.json</strong>, and uploading only that one file to GitHub.
+        </p>
+
+        <label class="label" for="ctPatchVersion">Update / Patch Name (e.g. OB Update or Feb 2027)</label>
+        <input id="ctPatchVersion" type="text" placeholder="e.g. Latest OB Patch" />
+
+        <label class="label" for="ctPatchNote">Message Shown to All Users</label>
+        <input id="ctPatchNote" type="text" placeholder="e.g. Slight drag boost after latest update. Stock DPI." />
+
+        <label class="label">Global Update Offset (applies to every phone)</label>
+        <div class="offset-grid">
+          <div><span class="mini-label">General</span><input id="ctOff0" type="number" min="-40" max="40" value="0" /></div>
+          <div><span class="mini-label">Red Dot</span><input id="ctOff1" type="number" min="-40" max="40" value="0" /></div>
+          <div><span class="mini-label">2X Scope</span><input id="ctOff2" type="number" min="-40" max="40" value="0" /></div>
+          <div><span class="mini-label">4X Scope</span><input id="ctOff3" type="number" min="-40" max="40" value="0" /></div>
+          <div><span class="mini-label">Sniper</span><input id="ctOff4" type="number" min="-40" max="40" value="0" /></div>
+          <div><span class="mini-label">Free Look</span><input id="ctOff5" type="number" min="-40" max="40" value="0" /></div>
+        </div>
+
+        <label class="label" for="ctFeedbackUrl">Optional Feedback Link (Google Form / Telegram / WhatsApp)</label>
+        <input id="ctFeedbackUrl" type="text" placeholder="https://..." />
+
+        <div class="grid-2" style="margin-top:4px; margin-bottom:8px;">
+          <div>
+            <label class="mini-label" for="ctNewCode">Add New Phone Code</label>
+            <input id="ctNewCode" type="text" placeholder="e.g. SM-S942B" style="margin-bottom:0;" />
+          </div>
+          <div>
+            <label class="mini-label" for="ctNewName">Friendly Phone Name</label>
+            <input id="ctNewName" type="text" placeholder="e.g. Galaxy S26" style="margin-bottom:0;" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" onclick="creatorAddPhoneCode()">+ Add Phone Code to Update</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="creatorSaveDeviceOverride()">+ Save Current Sliders as Verified Preset for Phone</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="creatorDownloadPresets()">Download presets.json</button>
+        <p id="creatorStatus" class="status"></p>
+      </div>
+    </details>
+
     <p class="footer">
-      FF Sensitivity Pro • Version 5 (Offline Cache: v5)<br />
+      FF Sensitivity Pro • Version 6 (Live presets.json + Offline Cache: v6)<br />
       Fan-made recommendation app. Not affiliated with Garena.
     </p>
   </main>
@@ -617,7 +847,23 @@
   <script>
     const LEGACY_STORAGE_KEY = "ff_sensitivity_pro_v2";
     const SLOTS_STORAGE_KEY = "ff_sensitivity_pro_slots_v5";
-    const APP_VERSION = "v5";
+    const APP_VERSION = "v6";
+    const PRESETS_CACHE_KEY = "ff_sensitivity_pro_presets_v6";
+
+    const DEFAULT_PRESETS = {
+      patchVersion: "Dec 2026 (v6.0)",
+      updatedAt: "2026-12-30",
+      patchNote: "Stock DPI baseline tuned for current Free Fire / Free Fire MAX feel. Auto-checks presets.json when online.",
+      globalOffset: [0, 0, 0, 0, 0, 0],
+      iosExtraOffset: [0, 0, 0, 0, 0, 0],
+      feedbackUrl: "",
+      extraExactModels: {},
+      extraPrefixes: [],
+      deviceOverrides: {}
+    };
+
+    let activePresets = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
+    let lastRawDetected = "";
 
     const SLOT_META = {
       rank:   { label: "BR / Rank", short: "RANK" },
@@ -954,11 +1200,13 @@
       const clean = rawModel.trim();
       const normalized = clean.toUpperCase().split("/")[0].trim();
 
-      if (EXACT_MODELS[normalized]) {
-        return { name: EXACT_MODELS[normalized], matched: true };
+      const mergedExact = Object.assign({}, EXACT_MODELS, activePresets.extraExactModels || {});
+      if (mergedExact[normalized]) {
+        return { name: mergedExact[normalized], matched: true };
       }
 
-      for (const [prefix, friendlyName] of MODEL_PREFIXES) {
+      const mergedPrefixes = (activePresets.extraPrefixes || []).concat(MODEL_PREFIXES);
+      for (const [prefix, friendlyName] of mergedPrefixes) {
         if (normalized.startsWith(prefix)) {
           return { name: friendlyName, matched: true };
         }
@@ -1144,7 +1392,9 @@
       document.getElementById("recPills").innerHTML =
         `<span class="pill pill-hot">Fire Button: ${fireButton}%</span>` +
         `<span class="pill">${graphics}</span>` +
-        `<span class="pill">DPI: Default (No change)</span>` +
+        `<span class="pill">DPI: Default</span>` +
+        (currentMeta.verifiedPreset ? `<span class="pill pill-hot">Verified Preset</span>` : ``) +
+        `<span class="pill">${activePresets.patchVersion || "Latest Patch"}</span>` +
         (isIOS ? `<span class="pill">iOS Touch Tuned</span>` : ``);
       document.getElementById("recNote").innerText =
         "Sliders updated below. Test 10–15 drag shots in Training Grounds and use the 1-tap fine-tune buttons if needed.";
@@ -1164,14 +1414,38 @@
       const hzAdj = HZ_OFFSETS[hz] || HZ_OFFSETS["120"];
       const screenAdj = SCREEN_OFFSETS[screen] || SCREEN_OFFSETS.standard;
 
-      const computed = base.vals.map((v, i) => {
-        let total = v + ramAdj.vals[i] + hzAdj[i] + screenAdj.vals[i];
-        if (isIOS) total += IOS_OFFSETS[i];
-        return clamp(total, 0, 200);
-      });
+      const gOff = Array.isArray(activePresets.globalOffset) && activePresets.globalOffset.length === 6
+        ? activePresets.globalOffset : [0, 0, 0, 0, 0, 0];
+      const iOff = Array.isArray(activePresets.iosExtraOffset) && activePresets.iosExtraOffset.length === 6
+        ? activePresets.iosExtraOffset : [0, 0, 0, 0, 0, 0];
 
-      const fireButton = clamp(base.fireBtn + ramAdj.fireBtn + screenAdj.fireBtn, 40, 60);
-      const graphics = isIOS ? "Ultra + High FPS" : ramAdj.graphics;
+      const overrides = activePresets.deviceOverrides || {};
+      const overrideKey = Object.keys(overrides).find(
+        (k) => k.trim().toLowerCase() === phone.toLowerCase()
+      );
+      const devOverride = overrideKey ? overrides[overrideKey] : null;
+      const overrideVals = devOverride && Array.isArray(devOverride[style]) && devOverride[style].length === 6
+        ? devOverride[style] : null;
+
+      let computed;
+      let usedVerifiedOverride = false;
+      if (overrideVals) {
+        computed = overrideVals.map((v) => clamp(Number(v) || 0, 0, 200));
+        usedVerifiedOverride = true;
+      } else {
+        computed = base.vals.map((v, i) => {
+          let total = v + ramAdj.vals[i] + hzAdj[i] + screenAdj.vals[i] + (Number(gOff[i]) || 0);
+          if (isIOS) total += IOS_OFFSETS[i] + (Number(iOff[i]) || 0);
+          return clamp(total, 0, 200);
+        });
+      }
+
+      const fireButton = devOverride && typeof devOverride.fireBtn === "number"
+        ? clamp(devOverride.fireBtn, 40, 60)
+        : clamp(base.fireBtn + ramAdj.fireBtn + screenAdj.fireBtn, 40, 60);
+      const graphics = (devOverride && devOverride.graphics)
+        ? devOverride.graphics
+        : (isIOS ? "Ultra + High FPS" : ramAdj.graphics);
       const styleLabel = STYLE_LABELS[style] || "Balanced";
 
       currentMeta = {
@@ -1179,7 +1453,9 @@
         graphics,
         styleLabel,
         platform: isIOS ? "ios" : "android",
-        tuneSteps: 0
+        tuneSteps: 0,
+        patchVersion: activePresets.patchVersion || DEFAULT_PRESETS.patchVersion,
+        verifiedPreset: usedVerifiedOverride
       };
 
       setSliderValues(computed);
@@ -1237,6 +1513,9 @@
       }
       if (data.meta && data.meta.graphics) {
         lines.push(`Graphics: ${data.meta.graphics}`);
+      }
+      if (activePresets && activePresets.patchVersion) {
+        lines.push(`Patch: ${activePresets.patchVersion}`);
       }
       lines.push("DPI: Default (No change needed)");
       return lines.join("\n");
@@ -1553,6 +1832,7 @@
         }
 
         if (rawModel) {
+          lastRawDetected = rawModel.trim();
           const result = resolveFriendlyName(rawModel);
           phone.value = result.name;
           const profile = applyInferredDropdowns(result.name, true);
@@ -1583,22 +1863,255 @@
       }
     }
 
+    /* ---------- Live presets.json Auto-Update Engine ---------- */
+    function loadCachedPresets() {
+      try {
+        const raw = localStorage.getItem(PRESETS_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            activePresets = Object.assign({}, DEFAULT_PRESETS, parsed);
+          }
+        }
+      } catch (err) {}
+      renderPresetsUI("Offline / cached");
+      populateCreatorInputs();
+    }
+
+    function renderPresetsUI(syncNote) {
+      const pName = document.getElementById("patchName");
+      const pMeta = document.getElementById("patchMeta");
+      const pNote = document.getElementById("patchNote");
+      const fbBtn = document.getElementById("openFeedbackBtn");
+      if (pName) pName.innerText = activePresets.patchVersion || "Latest";
+      if (pMeta) {
+        const total = getTotalModelCodeCount();
+        pMeta.innerText = `Updated ${activePresets.updatedAt || "—"} • ${syncNote} • ${total} codes`;
+      }
+      if (pNote) {
+        pNote.innerText = activePresets.patchNote || DEFAULT_PRESETS.patchNote;
+      }
+      if (fbBtn) {
+        fbBtn.style.display = activePresets.feedbackUrl ? "block" : "none";
+      }
+      updateVersionBadge();
+    }
+
+    function getTotalModelCodeCount() {
+      const exactCount = Object.keys(Object.assign({}, EXACT_MODELS, activePresets.extraExactModels || {})).length;
+      const prefixCount = MODEL_PREFIXES.length + ((activePresets.extraPrefixes || []).length);
+      return exactCount + prefixCount;
+    }
+
+    async function syncPresets(isManual) {
+      if (isManual) {
+        document.getElementById("patchMeta").innerText = "Checking GitHub for latest update...";
+      }
+      const prevVersion = activePresets.patchVersion;
+      const prevHash = JSON.stringify({
+        g: activePresets.globalOffset,
+        i: activePresets.iosExtraOffset,
+        e: activePresets.extraExactModels,
+        p: activePresets.extraPrefixes,
+        o: activePresets.deviceOverrides,
+        v: activePresets.patchVersion
+      });
+
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+
+      try {
+        const resp = await fetch(`./presets.json?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+        const remote = await resp.json();
+        if (!remote || typeof remote !== "object") throw new Error("Invalid presets.json");
+
+        activePresets = Object.assign({}, DEFAULT_PRESETS, remote);
+        try { localStorage.setItem(PRESETS_CACHE_KEY, JSON.stringify(activePresets)); } catch (err) {}
+
+        const nextHash = JSON.stringify({
+          g: activePresets.globalOffset,
+          i: activePresets.iosExtraOffset,
+          e: activePresets.extraExactModels,
+          p: activePresets.extraPrefixes,
+          o: activePresets.deviceOverrides,
+          v: activePresets.patchVersion
+        });
+
+        const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        renderPresetsUI(`Synced ${nowTime}`);
+        populateCreatorInputs();
+
+        const banner = document.getElementById("newPatchBanner");
+        if (nextHash !== prevHash) {
+          document.getElementById("newPatchText").innerText =
+            `New update (${activePresets.patchVersion}) loaded!`;
+          banner.style.display = "flex";
+          if (isManual) {
+            showStatus(`Downloaded update ${activePresets.patchVersion} — tap Apply Now to update sliders.`);
+          }
+        } else {
+          banner.style.display = "none";
+          if (isManual) {
+            showStatus(`Already on the latest update (${prevVersion}).`);
+          }
+        }
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        renderPresetsUI(navigator.onLine ? "Using cached copy" : "Offline copy");
+        if (isManual) {
+          showStatus("Could not reach update server — using saved offline presets.");
+        }
+      }
+    }
+
+    function applyLatestPatchNow() {
+      document.getElementById("newPatchBanner").style.display = "none";
+      generateBestSensitivity();
+      showStatus(`Applied ${activePresets.patchVersion} setup! Save to keep it in ${SLOT_META[activeSlot].label}.`);
+    }
+
+    /* ---------- User Feedback / Missing Phone Report ---------- */
+    async function copyFeedbackReport() {
+      const data = getCurrentSettings();
+      const report = [
+        "FF Sensitivity Pro — User Report",
+        `Patch: ${activePresets.patchVersion}`,
+        `Phone Input: ${data.phone}`,
+        `Raw Code: ${lastRawDetected || "N/A"}`,
+        `Specs: ${data.ram} RAM | ${data.hz}Hz | ${data.screen} | ${data.style}`,
+        `Sliders: G:${data.values.general} R:${data.values.redDot} 2X:${data.values.scope2x} 4X:${data.values.scope4x} Sn:${data.values.sniperScope} FL:${data.values.freeLook}`
+      ].join("\n");
+      const st = document.getElementById("reportStatus");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(report);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = report;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+        st.innerText = "Report copied! Paste it to the app creator via WhatsApp or Telegram.";
+      } catch (err) {
+        st.innerText = "Could not copy report automatically.";
+      }
+    }
+
+    function openFeedbackLink() {
+      if (activePresets.feedbackUrl && /^https?:\/\//i.test(activePresets.feedbackUrl)) {
+        window.open(activePresets.feedbackUrl, "_blank", "noopener");
+      }
+    }
+
+    /* ---------- Creator Tools (No-Code presets.json Builder) ---------- */
+    function populateCreatorInputs() {
+      const ver = document.getElementById("ctPatchVersion");
+      const note = document.getElementById("ctPatchNote");
+      const fb = document.getElementById("ctFeedbackUrl");
+      if (!ver) return;
+      ver.value = activePresets.patchVersion || "";
+      note.value = activePresets.patchNote || "";
+      fb.value = activePresets.feedbackUrl || "";
+      const g = Array.isArray(activePresets.globalOffset) && activePresets.globalOffset.length === 6
+        ? activePresets.globalOffset : [0, 0, 0, 0, 0, 0];
+      for (let i = 0; i < 6; i++) {
+        const el = document.getElementById("ctOff" + i);
+        if (el) el.value = String(g[i] || 0);
+      }
+    }
+
+    function creatorAddPhoneCode() {
+      const code = document.getElementById("ctNewCode").value.trim().toUpperCase();
+      const name = document.getElementById("ctNewName").value.trim();
+      const st = document.getElementById("creatorStatus");
+      if (!code || !name) {
+        st.innerText = "Enter both a phone model code and a friendly name first.";
+        return;
+      }
+      if (!activePresets.extraExactModels) activePresets.extraExactModels = {};
+      activePresets.extraExactModels[code] = name;
+      document.getElementById("ctNewCode").value = "";
+      document.getElementById("ctNewName").value = "";
+      renderPresetsUI("Local draft");
+      st.innerText = `Added ${code} → ${name}. Tap Download presets.json, then upload it to GitHub.`;
+    }
+
+    function creatorSaveDeviceOverride() {
+      const data = getCurrentSettings();
+      const st = document.getElementById("creatorStatus");
+      if (!data.phone || data.phone === "Custom Device") {
+        st.innerText = "Enter or detect the phone model above before saving a verified override.";
+        return;
+      }
+      if (!activePresets.deviceOverrides) activePresets.deviceOverrides = {};
+      if (!activePresets.deviceOverrides[data.phone]) activePresets.deviceOverrides[data.phone] = {};
+      activePresets.deviceOverrides[data.phone][data.style] = [
+        data.values.general, data.values.redDot, data.values.scope2x,
+        data.values.scope4x, data.values.sniperScope, data.values.freeLook
+      ];
+      if (data.meta && typeof data.meta.fireButton === "number") {
+        activePresets.deviceOverrides[data.phone].fireBtn = data.meta.fireButton;
+      }
+      st.innerText = `Added verified ${STYLE_LABELS[data.style] || data.style} preset for ${data.phone}. Tap Download presets.json next.`;
+    }
+
+    function creatorDownloadPresets() {
+      activePresets.patchVersion = document.getElementById("ctPatchVersion").value.trim() || DEFAULT_PRESETS.patchVersion;
+      activePresets.patchNote = document.getElementById("ctPatchNote").value.trim() || DEFAULT_PRESETS.patchNote;
+      activePresets.feedbackUrl = document.getElementById("ctFeedbackUrl").value.trim();
+      activePresets.updatedAt = new Date().toISOString().slice(0, 10);
+      activePresets.globalOffset = [0, 1, 2, 3, 4, 5].map((i) => {
+        const val = parseInt(document.getElementById("ctOff" + i).value, 10);
+        return Number.isFinite(val) ? clamp(val, -40, 40) : 0;
+      });
+      if (!Array.isArray(activePresets.iosExtraOffset) || activePresets.iosExtraOffset.length !== 6) {
+        activePresets.iosExtraOffset = [0, 0, 0, 0, 0, 0];
+      }
+
+      const blob = new Blob([JSON.stringify(activePresets, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "presets.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      renderPresetsUI("Exported draft");
+      document.getElementById("creatorStatus").innerText =
+        "Downloaded presets.json! Upload just this file to GitHub (upload/main) to update every user.";
+    }
+
     function updateVersionBadge() {
-      const totalModels = Object.keys(EXACT_MODELS).length + MODEL_PREFIXES.length;
+      const totalModels = getTotalModelCodeCount();
       const modeLabel = navigator.onLine ? "Online" : "Offline Ready";
       document.getElementById("versionText").innerText =
-        `${APP_VERSION} • ${modeLabel} • ${totalModels} Model Codes`;
+        `${APP_VERSION} • ${modeLabel} • ${totalModels} Codes`;
     }
 
     window.addEventListener("online", updateVersionBadge);
     window.addEventListener("offline", updateVersionBadge);
 
     (function init() {
-      updateVersionBadge();
+      loadCachedPresets();
       const store = readStore();
       activeSlot = SLOT_META[store.activeSlot] ? store.activeSlot : "rank";
       applySlotDataToUI(store.slots[activeSlot]);
       refreshSlotButtons(store);
+      if (navigator.onLine) {
+        syncPresets(false);
+      }
     })();
   </script>
   <script>

@@ -1,0 +1,25 @@
+{
+  "patchVersion": "Dec 2026 (v6.0)",
+  "updatedAt": "2026-12-30",
+  "patchNote": "Stock DPI baseline tuned for current Free Fire / Free Fire MAX feel. Edit globalOffset or deviceOverrides on GitHub to push new updates to all users automatically.",
+  "globalOffset": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "iosExtraOffset": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "feedbackUrl": "",
+  "extraExactModels": {},
+  "extraPrefixes": [],
+  "deviceOverrides": {}
+}
