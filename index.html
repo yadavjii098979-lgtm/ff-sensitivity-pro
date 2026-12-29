@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF Sensitivity Pro V2</title>
+<style>
+body {
+ background:#101014;color:white;
+ font-family:Arial;margin:0;padding:18px;
+}
+main {max-width:500px;margin:auto}
+h1 {color:#ff3939;text-align:center}
+.card {
+ background:#20202a;padding:20px;
+ border-radius:16px;margin:18px 0;
+ border:1px solid #444;
+}
+input[type=text] {
+ width:100%;padding:13px;box-sizing:border-box;
+ background:#30303a;color:white;border:1px solid #555;
+ border-radius:9px;font-size:16px;
+}
+input[type=range] {width:100%;accent-color:#ff3030}
+.setting {margin:20px 0}
+.value {color:#ff5555;font-weight:bold}
+button {
+ width:100%;padding:14px;margin-top:12px;
+ background:#ff3030;color:white;border:0;
+ border-radius:10px;font-size:16px;font-weight:bold;
+}
+.secondary {background:#393945}
+small {color:#aaa}
+</style>
+</head>
+<body>
+<main>
+<h1>🔥 FF SENSITIVITY PRO</h1>
+<p style="text-align:center;color:#aaa">Version 2 • Custom Mode</p>
+
+<div class="card">
+<h3>📱 Device Details</h3>
+<form method="POST">
+<label>Phone model</label><br><br>
+<input type="text" id="phone" name="phone"
+value="{{phone}}" placeholder="Example: Samsung S23">
+
+<button type="button" onclick="detectPhone()">
+DETECT MY PHONE
+</button>
+
+<p id="detectStatus" style="color:#aaa"></p>
+
+<h3>🎯 Customize Sensitivity</h3>
+
+{% for name in names %}
+<div class="setting">
+<label>{{name}}:
+<span class="value" id="v{{loop.index0}}">
+{{values[loop.index0]}}</span></label>
+<input type="range" min="0" max="200"
+ name="s{{loop.index0}}" value="{{values[loop.index0]}}"
+ oninput="updateValue({{loop.index0}},this.value)">
+</div>
+{% endfor %}
+
+<button type="submit">UPDATE SETTINGS</button>
+</form>
+
+<button onclick="copySettings()">COPY SETTINGS</button>
+<button class="secondary" onclick="saveSettings()">SAVE SETTINGS</button>
+<button class="secondary" onclick="loadSettings()">LOAD SAVED SETTINGS</button>
+<button class="secondary" onclick="resetSettings()">RESET SETTINGS</button>
+<p id="message" style="color:#aaa;text-align:center"></p>
+</div>
+
+<div class="card">
+<h3>💡 Training Tips</h3>
+<p>• Test one adjustment at a time.</p>
+<p>• Try different values in training mode.</p>
+<p>• Keep settings that feel comfortable.</p>
+<p>• Use the FPS setting supported by your device.</p>
+</div>
+
+<p style="text-align:center;color:#888;font-size:12px">
+Fan-made recommendation app. Not affiliated with Garena.
+</p>
+</main>
+
+<script>
+async function detectPhone() {
+  const status = document.getElementById("detectStatus");
+  const phone = document.getElementById("phone");
+
+  status.innerText = "Detecting device...";
+
+  try {
+    let model = "";
+
+    if (navigator.userAgentData) {
+      const info = await navigator.userAgentData
+        .getHighEntropyValues(["model"]);
+      model = info.model || "";
+    }
+
+    if (model) {const names = {
+    "SM-S911B": "Samsung Galaxy S23"
+};
+
+const friendlyName = names[model] || model;
+phone.value = friendlyName;
+status.innerText = "Detected: " + friendlyName;
+    } else {
+      status.innerText = "Enter phone model manually.";
+    }
+  } catch (error) {
+    status.innerText = "Manual entry required.";
+  }
+}
+function updateValue(i,value) {
+ document.getElementById("v"+i).innerText=value;
+}
+
+function getValues() {
+ return Array.from({length:6},(_,i)=>
+ document.querySelector('[name="s'+i+'"]').value);
+}
+
+function setValues(values) {
+ values.forEach((v,i)=>{
+ let slider=document.querySelector('[name="s'+i+'"]');
+ slider.value=v;
+ updateValue(i,v);
+ });
+}
+
+function copySettings() {
+ let values=getValues();
+ let text="FF Sensitivity Pro\\n";
+ {% for name in names %}
+ text += "{{name}}: "+values[{{loop.index0}}]+"\\n";
+ {% endfor %}
+ if(navigator.clipboard) {
+ navigator.clipboard.writeText(text)
+ .then(()=>message("Settings copied!"))
+ .catch(()=>message(text));
+ } else {
+ message(text);
+ }
+}
+
+function saveSettings() {
+ localStorage.setItem("ffSettings",JSON.stringify(getValues()));
+ message("Settings saved on this phone!");
+}
+
+function loadSettings() {
+ let saved=localStorage.getItem("ffSettings");
+ if(saved) {
+ setValues(JSON.parse(saved));
+ message("Saved settings loaded!");
+ } else {
+ message("No saved settings found.");
+ }
+}
+
+function resetSettings() {
+ setValues([170,160,145,120,85,100]);
+ message("Values reset.");
+}
+
+function message(text) {
+ document.getElementById("message").innerText=text;
+}
+</script>
+</body>
+</html>
