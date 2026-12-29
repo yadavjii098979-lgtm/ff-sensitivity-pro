@@ -1,4 +1,4 @@
-const CACHE_NAME = "ff-sensitivity-pro-v2";
+const CACHE_NAME = "ff-sensitivity-pro-v3";
 const ASSETS = [
   "./",
   "./index.html",

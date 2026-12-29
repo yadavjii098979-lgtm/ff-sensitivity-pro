@@ -68,25 +68,45 @@
 
     .label {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       color: #d4d4dc;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      font-weight: 500;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid #454556;
       background: #282834;
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
-      margin-bottom: 12px;
     }
 
-    input[type="text"]:focus {
+    input[type="text"] {
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
       border-color: #ff3b30;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    .field-box {
+      min-width: 0;
     }
 
     .btn {
@@ -112,10 +132,21 @@
       color: #ffffff;
     }
 
+    .btn-accent {
+      background: linear-gradient(135deg, #ff3b30 0%, #ff6b2b 100%);
+      color: #ffffff;
+    }
+
     .btn-dark {
       background: #30303f;
       color: #f4f4f6;
       border: 1px solid #454559;
+    }
+
+    .btn-green {
+      background: #1f5f3a;
+      color: #ecfdf5;
+      border: 1px solid #2e8a55;
     }
 
     .status {
@@ -123,6 +154,51 @@
       color: #b5b5be;
       margin-top: 10px;
       min-height: 18px;
+      line-height: 1.45;
+    }
+
+    .rec-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: #14141b;
+      border: 1px solid #3c3c4f;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e4e4ec;
+    }
+
+    .rec-banner-title {
+      color: #ff6b5e;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    .rec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      background: #262634;
+      border: 1px solid #3d3d52;
+      color: #f4f4f6;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-hot {
+      border-color: #ff453a;
+      color: #ffcfc9;
     }
 
     .section-divider {
@@ -179,6 +255,55 @@
       border: none;
     }
 
+    .tune-box {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #14141b;
+      border: 1px solid #2e2e3b;
+    }
+
+    .tune-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f4f4f6;
+      margin-bottom: 4px;
+    }
+
+    .tune-sub {
+      font-size: 12px;
+      color: #a1a1ad;
+      margin-bottom: 8px;
+    }
+
+    .tune-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tune-btn {
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #454559;
+      background: #282834;
+      color: #f4f4f6;
+    }
+
+    .tune-btn:active {
+      opacity: 0.85;
+    }
+
+    .tune-btn-perfect {
+      grid-column: 1 / -1;
+      background: #1f5f3a;
+      border-color: #2e8a55;
+      color: #ecfdf5;
+    }
+
     .summary-box {
       display: none;
       margin-top: 12px;
@@ -211,11 +336,11 @@
   <main>
     <header>
       <h1>🔥 FF SENSITIVITY PRO</h1>
-      <p class="subtitle">Version 2 • Custom Mode</p>
+      <p class="subtitle">Version 3 • Smart Sensitivity Tuner</p>
     </header>
 
     <div class="card">
-      <h2>📱 Device Details</h2>
+      <h2>📱 Device &amp; Playstyle Setup</h2>
       <label class="label" for="phone">Phone model</label>
       <input
         id="phone"
@@ -227,9 +352,74 @@
       </button>
       <p id="detectStatus" class="status"></p>
 
+      <div class="grid-2">
+        <div class="field-box">
+          <label class="label" for="ram">RAM / Power</label>
+          <select id="ram">
+            <option value="low">2–4 GB (Budget)</option>
+            <option value="mid">6 GB (Mid-Range)</option>
+            <option value="high" selected>8 GB+ (High / Flagship)</option>
+          </select>
+        </div>
+
+        <div class="field-box">
+          <label class="label" for="hz">Refresh Rate</label>
+          <select id="hz">
+            <option value="60">60 Hz (Standard)</option>
+            <option value="90">90 Hz (Smooth)</option>
+            <option value="120" selected>120 Hz+ (Fast)</option>
+          </select>
+        </div>
+
+        <div class="field-box">
+          <label class="label" for="screen">Screen Size</label>
+          <select id="screen">
+            <option value="compact">Compact (&lt; 6.3&quot;)</option>
+            <option value="standard" selected>Standard (6.3&quot;–6.6&quot;)</option>
+            <option value="large">Large (6.7&quot;+)</option>
+          </select>
+        </div>
+
+        <div class="field-box">
+          <label class="label" for="style">Playstyle</label>
+          <select id="style">
+            <option value="onetap" selected>One-Tap Headshot</option>
+            <option value="balanced">Balanced (Rank Push)</option>
+            <option value="rusher">Close-Range Rusher</option>
+            <option value="sniper">Sniper / Long Range</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-accent" type="button" onclick="generateBestSensitivity()">
+        Generate Best Sensitivity
+      </button>
+
+      <div id="recBanner" class="rec-banner">
+        <div class="rec-banner-title" id="recTitle">Recommended Setup</div>
+        <div class="rec-pills" id="recPills"></div>
+        <p id="recNote"></p>
+      </div>
+
       <div class="section-divider">
         <h2>🎯 Customize Sensitivity</h2>
         <div id="slidersContainer"></div>
+
+        <div class="tune-box">
+          <div class="tune-title">Test in Training Grounds — Fine-Tune in 1 Tap</div>
+          <div class="tune-sub">Tell the app how your drag shots feel and it will adjust automatically.</div>
+          <div class="tune-row">
+            <button class="tune-btn" type="button" onclick="calibrateAim('overshoot')">
+              Shots Go Above Head (-6)
+            </button>
+            <button class="tune-btn" type="button" onclick="calibrateAim('undershoot')">
+              Stays on Chest (+6)
+            </button>
+            <button class="tune-btn tune-btn-perfect" type="button" onclick="calibrateAim('perfect')">
+              Feels Perfect — Save This Setup
+            </button>
+          </div>
+        </div>
 
         <button class="btn btn-red" type="button" onclick="updateSettings()">
           Update Settings
@@ -248,10 +438,11 @@
 
     <div class="card tips">
       <h3>💡 Training Tips</h3>
-      <p>• Test one adjustment at a time.</p>
-      <p>• Try different values in training mode.</p>
-      <p>• Keep settings that feel comfortable.</p>
-      <p>• Use the FPS setting supported by your device.</p>
+      <p>• Start with the generated baseline, then test 10–15 drag shots in Training Grounds.</p>
+      <p>• Use the fine-tune buttons above if shots go above the head or stick to the chest.</p>
+      <p>• Keep default phone DPI unless you already prefer custom Developer Options.</p>
+      <p>• Match your Free Fire Fire Button size to the suggestion for cleaner drag space.</p>
+      <p>• Choose a Graphics/FPS mode that runs smoothly without overheating your phone.</p>
     </div>
 
     <p class="footer">Fan-made recommendation app. Not affiliated with Garena.</p>
@@ -382,7 +573,53 @@
       ["23127PN0C", "Xiaomi 14"]
     ];
 
-    const READABLE_NAME_PATTERN = /^(Pixel|moto|motorola|OnePlus|Nothing|CMF|realme|vivo|iQOO|Redmi|POCO|Galaxy|ASUS|ROG|Infinix|TECNO|HONOR|Nokia|Sony|Xiaomi)\b/i;
+    const READABLE_NAME_PATTERN = /^(Pixel|moto|motorola|OnePlus|Nothing|CMF|realme|vivo|iQOO|Redmi|POCO|Galaxy|ASUS|ROG|Infinix|TECNO|HONOR|Nokia|Sony|Xiaomi|iPhone|iPad)\b/i;
+
+    const STYLE_LABELS = {
+      onetap: "One-Tap Headshot",
+      balanced: "Balanced (Rank Push)",
+      rusher: "Close-Range Rusher",
+      sniper: "Sniper / Long Range"
+    };
+
+    const PLAYSTYLE_BASE = {
+      onetap:   { vals: [186, 162, 148, 126, 82], fireBtn: 46 },
+      balanced: { vals: [172, 150, 142, 122, 78], fireBtn: 50 },
+      rusher:   { vals: [192, 168, 152, 128, 85], fireBtn: 52 },
+      sniper:   { vals: [164, 140, 132, 112, 66], fireBtn: 50 }
+    };
+
+    const RAM_OFFSETS = {
+      high: { vals: [0, 0, 0, 0, 0], fireBtn: 0, graphics: "Ultra + High FPS" },
+      mid:  { vals: [5, 4, 3, 3, 2], fireBtn: 1, graphics: "Standard + High FPS" },
+      low:  { vals: [10, 8, 7, 6, 4], fireBtn: 2, graphics: "Smooth + High FPS" }
+    };
+
+    const HZ_OFFSETS = {
+      "120": [0, 0, 0, 0, 0],
+      "90":  [3, 2, 2, 2, 1],
+      "60":  [6, 5, 4, 3, 2]
+    };
+
+    const SCREEN_OFFSETS = {
+      compact:  { vals: [4, 3, 2, 2, 1], fireBtn: -2 },
+      standard: { vals: [0, 0, 0, 0, 0], fireBtn: 0 },
+      large:    { vals: [-3, -2, -2, -2, -1], fireBtn: 2 }
+    };
+
+    const IOS_OFFSETS = [-10, -8, -6, -5, -4];
+
+    let currentMeta = {
+      fireButton: null,
+      graphics: null,
+      styleLabel: null,
+      platform: "android",
+      tuneSteps: 0
+    };
+
+    function clamp(num, min, max) {
+      return Math.max(min, Math.min(max, Math.round(num)));
+    }
 
     function resolveFriendlyName(rawModel) {
       const clean = rawModel.trim();
@@ -403,6 +640,152 @@
       }
 
       return { name: clean, matched: false };
+    }
+
+    function inferDeviceProfile(phoneName, allowBrowserHints) {
+      const n = (phoneName || "").toLowerCase();
+      let ram = "high";
+      let hz = "120";
+      let screen = "standard";
+      let platform = "android";
+      let inferred = false;
+
+      if (/\b(iphone|ipad)\b/.test(n)) {
+        platform = "ios";
+        inferred = true;
+        ram = "high";
+        hz = /\bpro\b/.test(n) ? "120" : "60";
+        if (/\b(plus|max|ipad)\b/.test(n)) {
+          screen = "large";
+        } else if (/\b(mini|se|12|13|14|15|16)\b/.test(n)) {
+          screen = "compact";
+        } else {
+          screen = "standard";
+        }
+      } else if (/galaxy s2[1-5]\b/.test(n) && !/\+|plus|ultra|fe/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "compact";
+      } else if (/galaxy s2[1-5]\s*(ultra|\+|plus)/.test(n) || /galaxy z (fold|flip)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/galaxy s2[1-4]\s*fe/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "standard";
+      } else if (/galaxy (a5[2-5]|f54)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "standard";
+      } else if (/galaxy (a3[4-5]|m3[4-5]|f34)/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "standard";
+      } else if (/galaxy a25/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "standard";
+      } else if (/galaxy (a1[4-5]|m1[4-5]|f14)/.test(n)) {
+        inferred = true;
+        ram = "low";
+        hz = "90";
+        screen = "standard";
+      } else if (/xiaomi 14\b/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "compact";
+      } else if (/oneplus (1[0-3]|9 pro)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/oneplus 9\b/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "standard";
+      } else if (/oneplus nord (3|4|ce4)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/oneplus nord (ce3|ce 2 lite)/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "large";
+      } else if (/oneplus nord/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "90";
+        screen = "standard";
+      } else if (/vivo (t3 ultra|t3 pro|t2 pro)/.test(n) || /iqoo (12|13|z9s pro|z7 pro|neo 7)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/vivo (t3\b|t3x)|iqoo (z9\b|z9s\b|z7s)/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "large";
+      } else if (/poco (f[4-6]|x6)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/redmi note 13 pro\+/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/poco (x5|x3)|redmi note 1[2-3] pro\b|redmi note 1[2-3] 5g/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "large";
+      } else if (/realme (gt 6|gt neo|gt 2 pro|1[1-2] pro\+)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/realme (1[1-2] pro\b|gt master)/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "standard";
+      } else if (/nothing phone \(2\)|nothing phone \(2a\) plus/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "large";
+      } else if (/nothing phone \(1\)/.test(n)) {
+        inferred = true;
+        ram = "high";
+        hz = "120";
+        screen = "standard";
+      } else if (/nothing phone \(2a\)|cmf phone 1/.test(n)) {
+        inferred = true;
+        ram = "mid";
+        hz = "120";
+        screen = "large";
+      }
+
+      if (!inferred && allowBrowserHints && typeof navigator.deviceMemory === "number") {
+        if (navigator.deviceMemory <= 4) ram = "low";
+        else if (navigator.deviceMemory <= 6) ram = "mid";
+        else ram = "high";
+      }
+
+      return { ram, hz, screen, platform, inferred };
     }
 
     function getModelFromUserAgent() {
@@ -459,13 +842,114 @@
       });
     }
 
+    function setSliderValues(valuesArray) {
+      SENSITIVITY_FIELDS.forEach((field, idx) => {
+        const val = clamp(valuesArray[idx], 0, 200);
+        const slider = document.getElementById(`slider-${field.key}`);
+        if (slider) {
+          slider.value = String(val);
+          document.getElementById(`val-${field.key}`).innerText = String(val);
+          updateSliderUI(slider);
+        }
+      });
+    }
+
     function getCurrentSettings() {
       const phone = document.getElementById("phone").value.trim() || "Custom Device";
       const values = {};
       SENSITIVITY_FIELDS.forEach((field) => {
         values[field.key] = Number(document.getElementById(`slider-${field.key}`).value);
       });
-      return { phone, values };
+      return {
+        phone,
+        values,
+        ram: document.getElementById("ram").value,
+        hz: document.getElementById("hz").value,
+        screen: document.getElementById("screen").value,
+        style: document.getElementById("style").value,
+        meta: currentMeta
+      };
+    }
+
+    function renderRecommendationBanner(phone, styleLabel, fireButton, graphics, isIOS) {
+      const banner = document.getElementById("recBanner");
+      document.getElementById("recTitle").innerText = `Setup for ${phone} • ${styleLabel}`;
+      document.getElementById("recPills").innerHTML =
+        `<span class="pill pill-hot">Fire Button: ${fireButton}%</span>` +
+        `<span class="pill">${graphics}</span>` +
+        `<span class="pill">DPI: Default (No change)</span>` +
+        (isIOS ? `<span class="pill">iOS Touch Tuned</span>` : ``);
+      document.getElementById("recNote").innerText =
+        "Sliders updated below. Test 10–15 drag shots in Training Grounds and use the 1-tap fine-tune buttons if needed.";
+      banner.style.display = "block";
+    }
+
+    function generateBestSensitivity() {
+      const phone = document.getElementById("phone").value.trim() || "Custom Device";
+      const ram = document.getElementById("ram").value;
+      const hz = document.getElementById("hz").value;
+      const screen = document.getElementById("screen").value;
+      const style = document.getElementById("style").value;
+      const isIOS = /\b(iphone|ipad)\b/i.test(phone);
+
+      const base = PLAYSTYLE_BASE[style] || PLAYSTYLE_BASE.balanced;
+      const ramAdj = RAM_OFFSETS[ram] || RAM_OFFSETS.high;
+      const hzAdj = HZ_OFFSETS[hz] || HZ_OFFSETS["120"];
+      const screenAdj = SCREEN_OFFSETS[screen] || SCREEN_OFFSETS.standard;
+
+      const computed = base.vals.map((v, i) => {
+        let total = v + ramAdj.vals[i] + hzAdj[i] + screenAdj.vals[i];
+        if (isIOS) total += IOS_OFFSETS[i];
+        return clamp(total, 0, 200);
+      });
+
+      const fireButton = clamp(base.fireBtn + ramAdj.fireBtn + screenAdj.fireBtn, 40, 60);
+      const graphics = isIOS ? "Ultra + High FPS" : ramAdj.graphics;
+      const styleLabel = STYLE_LABELS[style] || "Balanced";
+
+      currentMeta = {
+        fireButton,
+        graphics,
+        styleLabel,
+        platform: isIOS ? "ios" : "android",
+        tuneSteps: 0
+      };
+
+      setSliderValues(computed);
+      renderRecommendationBanner(phone, styleLabel, fireButton, graphics, isIOS);
+
+      const data = getCurrentSettings();
+      const box = document.getElementById("summaryBox");
+      box.innerText = formatSettingsText(data);
+      box.style.display = "block";
+      showStatus(`Generated starting setup for ${phone}. Test it in Training Grounds!`);
+    }
+
+    function calibrateAim(feedback) {
+      if (feedback === "perfect") {
+        saveSettings("Saved! This tuned setup is locked in on your device.");
+        return;
+      }
+
+      const delta = feedback === "overshoot" ? [-6, -5, -4, -3, -2] : [6, 5, 4, 3, 2];
+      const nextValues = SENSITIVITY_FIELDS.map((field, i) => {
+        const cur = Number(document.getElementById(`slider-${field.key}`).value);
+        return clamp(cur + delta[i], 0, 200);
+      });
+
+      currentMeta.tuneSteps = (currentMeta.tuneSteps || 0) + (feedback === "overshoot" ? -1 : 1);
+      setSliderValues(nextValues);
+
+      const data = getCurrentSettings();
+      const box = document.getElementById("summaryBox");
+      box.innerText = formatSettingsText(data);
+      box.style.display = "block";
+
+      if (feedback === "overshoot") {
+        showStatus("Lowered slightly for better head control (General -6, Red Dot -5). Try again in Training!");
+      } else {
+        showStatus("Raised slightly for faster drag pull (General +6, Red Dot +5). Try again in Training!");
+      }
     }
 
     function formatSettingsText(data) {
@@ -473,9 +957,19 @@
         "FF Sensitivity Pro",
         `Device: ${data.phone}`
       ];
+      if (data.meta && data.meta.styleLabel) {
+        lines.push(`Style: ${data.meta.styleLabel}`);
+      }
       SENSITIVITY_FIELDS.forEach((field) => {
         lines.push(`${field.label}: ${data.values[field.key]}`);
       });
+      if (data.meta && typeof data.meta.fireButton === "number") {
+        lines.push(`Fire Button Size: ${data.meta.fireButton}%`);
+      }
+      if (data.meta && data.meta.graphics) {
+        lines.push(`Graphics: ${data.meta.graphics}`);
+      }
+      lines.push("DPI: Default (No change needed)");
       return lines.join("\n");
     }
 
@@ -512,14 +1006,24 @@
       }
     }
 
-    function saveSettings() {
+    function saveSettings(customMsg) {
       const data = getCurrentSettings();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        showStatus(`Saved settings for ${data.phone} on this device.`);
+        showStatus(customMsg || `Saved settings for ${data.phone} on this device.`);
       } catch (err) {
         showStatus("Browser blocked saving settings in this mode.");
       }
+    }
+
+    function applyInferredDropdowns(phoneName, allowBrowserHints) {
+      const profile = inferDeviceProfile(phoneName, allowBrowserHints);
+      if (profile.inferred || allowBrowserHints) {
+        document.getElementById("ram").value = profile.ram;
+        document.getElementById("hz").value = profile.hz;
+        document.getElementById("screen").value = profile.screen;
+      }
+      return profile;
     }
 
     async function detectPhone() {
@@ -541,28 +1045,31 @@
         if (rawModel) {
           const result = resolveFriendlyName(rawModel);
           phone.value = result.name;
+          const profile = applyInferredDropdowns(result.name, true);
           if (result.matched) {
             status.innerText =
               result.name !== rawModel.trim()
-                ? `Detected: ${result.name} (${rawModel.trim()})`
-                : `Detected: ${result.name}`;
+                ? `Detected: ${result.name} (${rawModel.trim()}) • ${profile.hz}Hz profile pre-selected. Pick Playstyle & tap Generate!`
+                : `Detected: ${result.name} • Pick Playstyle & tap Generate!`;
           } else {
             status.innerText =
-              `Detected code: ${rawModel.trim()} (not in list yet — you can edit the name above).`;
+              `Detected code: ${rawModel.trim()} (not in list yet — check RAM, Hz & Screen above, then tap Generate).`;
           }
         } else if (/iPhone/i.test(navigator.userAgent || "")) {
           phone.value = "iPhone";
+          applyInferredDropdowns("iPhone", false);
           status.innerText =
-            "iPhone detected. Apple hides the exact model — type yours above (e.g. iPhone 15).";
+            "iPhone detected. Type your exact model if known (e.g. iPhone 15 Pro), then tap Generate.";
         } else if (/iPad/i.test(navigator.userAgent || "")) {
           phone.value = "iPad";
+          applyInferredDropdowns("iPad", false);
           status.innerText =
-            "iPad detected. Apple hides the exact model — type yours above.";
+            "iPad detected. Type your exact model above, then tap Generate.";
         } else {
-          status.innerText = "Could not detect device model. Please type it manually.";
+          status.innerText = "Could not detect device model. Pick your RAM, Hz, Screen & Playstyle above, then tap Generate.";
         }
       } catch (err) {
-        status.innerText = "Device detection failed. Please type it manually.";
+        status.innerText = "Device detection failed. Pick your RAM, Hz, Screen & Playstyle above, then tap Generate.";
       }
     }
 
@@ -575,8 +1082,22 @@
         saved = null;
       }
 
-      if (saved && saved.phone) {
-        document.getElementById("phone").value = saved.phone;
+      if (saved) {
+        if (saved.phone) document.getElementById("phone").value = saved.phone;
+        if (saved.ram) document.getElementById("ram").value = saved.ram;
+        if (saved.hz) document.getElementById("hz").value = saved.hz;
+        if (saved.screen) document.getElementById("screen").value = saved.screen;
+        if (saved.style) document.getElementById("style").value = saved.style;
+        if (saved.meta && saved.meta.fireButton) {
+          currentMeta = saved.meta;
+          renderRecommendationBanner(
+            saved.phone || "Custom Device",
+            saved.meta.styleLabel || "Custom Setup",
+            saved.meta.fireButton,
+            saved.meta.graphics || "High FPS",
+            saved.meta.platform === "ios"
+          );
+        }
       }
       buildSliders(saved ? saved.values : null);
     })();
