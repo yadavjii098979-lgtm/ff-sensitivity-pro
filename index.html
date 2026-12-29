@@ -160,6 +160,20 @@
       outline: none;
     }
 
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      font-size: 13px;
+      padding: 11px 30px 11px 11px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b5b5be' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
     input[type="text"] {
       margin-bottom: 10px;
       padding: 12px 14px;
@@ -457,9 +471,9 @@
     .sync-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .sync-info {
@@ -472,8 +486,23 @@
       font-weight: 800;
       color: #f4f4f6;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
+      flex-wrap: nowrap;
+      line-height: 1.35;
+    }
+
+    .sync-title > span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sync-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #34d399;
     }
 
     .sync-sub {
@@ -619,12 +648,19 @@
     <div class="sync-card">
       <div class="sync-top">
         <div class="sync-info">
-          <div class="sync-title">🔄 Live Patch: <span id="patchName">Dec 2026 (v6.0)</span></div>
-          <div class="sync-sub" id="patchMeta">Synced: Built-in baseline • Works offline</div>
+          <div class="sync-title">
+            <svg class="sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>Live Patch: <span id="patchName">OB56 • FF India &amp; MAX</span></span>
+          </div>
+          <div class="sync-sub" id="patchMeta">Built-in OB56 baseline • Works offline</div>
         </div>
         <button type="button" class="sync-btn" onclick="syncPresets(true)">Check Update</button>
       </div>
-      <div class="sync-note" id="patchNote">Auto-checks presets.json when online so every game update reaches all users.</div>
+      <div class="sync-note" id="patchNote">OB56 (Dec 16, 2026) made no sensitivity or aim changes. Stock DPI baseline tuned for Free Fire India &amp; MAX (0–200 scale).</div>
       <div class="new-patch-banner" id="newPatchBanner">
         <span id="newPatchText">New update sensitivity is ready!</span>
         <button type="button" class="new-patch-btn" onclick="applyLatestPatchNow()">Apply Now</button>
@@ -656,7 +692,7 @@
       <input
         id="phone"
         type="text"
-        placeholder="Enter phone model (e.g. Samsung Galaxy S23)"
+        placeholder="e.g. Samsung Galaxy S23"
       />
       <button class="btn btn-red" type="button" onclick="detectPhone()">
         Detect My Phone
@@ -667,27 +703,27 @@
         <div class="field-box">
           <label class="label" for="ram">RAM / Power</label>
           <select id="ram">
-            <option value="low">2–4 GB (Budget)</option>
-            <option value="mid">6 GB (Mid-Range)</option>
-            <option value="high" selected>8 GB+ (High / Flagship)</option>
+            <option value="low">2–4 GB Low</option>
+            <option value="mid">6 GB Mid</option>
+            <option value="high" selected>8 GB+ High</option>
           </select>
         </div>
 
         <div class="field-box">
           <label class="label" for="hz">Refresh Rate</label>
           <select id="hz">
-            <option value="60">60 Hz (Standard)</option>
-            <option value="90">90 Hz (Smooth)</option>
-            <option value="120" selected>120 Hz+ (Fast)</option>
-            <option value="144">144 Hz (Pro Gaming)</option>
+            <option value="60">60 Hz</option>
+            <option value="90">90 Hz</option>
+            <option value="120" selected>120 Hz+</option>
+            <option value="144">144 Hz</option>
           </select>
         </div>
 
         <div class="field-box">
           <label class="label" for="screen">Screen Size</label>
           <select id="screen">
-            <option value="compact">Compact (&lt; 6.3&quot;)</option>
-            <option value="standard" selected>Standard (6.3&quot;–6.6&quot;)</option>
+            <option value="compact">Small (&lt;6.3&quot;)</option>
+            <option value="standard" selected>6.3&quot;–6.6&quot;</option>
             <option value="large">Large (6.7&quot;+)</option>
           </select>
         </div>
@@ -695,10 +731,10 @@
         <div class="field-box">
           <label class="label" for="style">Playstyle</label>
           <select id="style">
-            <option value="onetap" selected>One-Tap Headshot</option>
-            <option value="balanced">Balanced (Rank Push)</option>
-            <option value="rusher">Close-Range Rusher</option>
-            <option value="sniper">Sniper / Long Range</option>
+            <option value="onetap" selected>One-Tap</option>
+            <option value="balanced">Balanced</option>
+            <option value="rusher">Rusher</option>
+            <option value="sniper">Sniper</option>
           </select>
         </div>
       </div>
@@ -851,10 +887,12 @@
     const PRESETS_CACHE_KEY = "ff_sensitivity_pro_presets_v6";
 
     const DEFAULT_PRESETS = {
-      patchVersion: "Dec 2026 (v6.0)",
+      patchVersion: "OB56 • FF India & MAX",
+      obNumber: 56,
+      gameEditions: ["Free Fire India", "Free Fire MAX"],
       updatedAt: "2026-12-30",
-      patchNote: "Stock DPI baseline tuned for current Free Fire / Free Fire MAX feel. Auto-checks presets.json when online.",
-      globalOffset: [0, 0, 0, 0, 0, 0],
+      patchNote: "OB56 (Dec 16, 2026) made no sensitivity or aim changes. Updated baseline aligns balanced/one-tap/rusher Red Dot & scopes with current 0–200 FF India & MAX guides (stock DPI).",
+      globalOffset: [0, 8, 4, 6, 2, 0],
       iosExtraOffset: [0, 0, 0, 0, 0, 0],
       feedbackUrl: "",
       extraExactModels: {},
