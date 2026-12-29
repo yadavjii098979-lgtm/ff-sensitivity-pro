@@ -1,176 +1,420 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FF Sensitivity Pro V2</title>
-<style>
-body {
- background:#101014;color:white;
- font-family:Arial;margin:0;padding:18px;
-}
-main {max-width:500px;margin:auto}
-h1 {color:#ff3939;text-align:center}
-.card {
- background:#20202a;padding:20px;
- border-radius:16px;margin:18px 0;
- border:1px solid #444;
-}
-input[type=text] {
- width:100%;padding:13px;box-sizing:border-box;
- background:#30303a;color:white;border:1px solid #555;
- border-radius:9px;font-size:16px;
-}
-input[type=range] {width:100%;accent-color:#ff3030}
-.setting {margin:20px 0}
-.value {color:#ff5555;font-weight:bold}
-button {
- width:100%;padding:14px;margin-top:12px;
- background:#ff3030;color:white;border:0;
- border-radius:10px;font-size:16px;font-weight:bold;
-}
-.secondary {background:#393945}
-small {color:#aaa}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF Sensitivity Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #101014;
+      color: #f4f4f6;
+      min-height: 100vh;
+      padding: 18px 14px 36px;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      color: #ff3b30;
+      font-size: clamp(22px, 6.2vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #b5b5be;
+      font-size: 14px;
+    }
+
+    .card {
+      background: #1d1d26;
+      border: 1px solid #30303d;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .label {
+      display: block;
+      font-size: 14px;
+      color: #d4d4dc;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #454556;
+      background: #282834;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]:focus {
+      border-color: #ff3b30;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      margin-top: 10px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-red {
+      background: #f43f35;
+      color: #ffffff;
+    }
+
+    .btn-dark {
+      background: #30303f;
+      color: #f4f4f6;
+      border: 1px solid #454559;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #b5b5be;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .section-divider {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #2e2e3b;
+    }
+
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: flex-start;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .slider-value {
+      color: #ff453a;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f43f35;
+      cursor: pointer;
+      border: none;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f43f35;
+      cursor: pointer;
+      border: none;
+    }
+
+    .summary-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #14141b;
+      border: 1px solid #2e2e3b;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e4e4ec;
+      white-space: pre-line;
+    }
+
+    .tips p {
+      font-size: 14px;
+      color: #d4d4dc;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>🔥 FF SENSITIVITY PRO</h1>
-<p style="text-align:center;color:#aaa">Version 2 • Custom Mode</p>
+  <main>
+    <header>
+      <h1>🔥 FF SENSITIVITY PRO</h1>
+      <p class="subtitle">Version 2 • Custom Mode</p>
+    </header>
 
-<div class="card">
-<h3>📱 Device Details</h3>
-<form method="POST">
-<label>Phone model</label><br><br>
-<input type="text" id="phone" name="phone"
-value="{{phone}}" placeholder="Example: Samsung S23">
+    <div class="card">
+      <h2>📱 Device Details</h2>
+      <label class="label" for="phone">Phone model</label>
+      <input
+        id="phone"
+        type="text"
+        placeholder="Enter phone model (e.g. Samsung Galaxy S23)"
+      />
+      <button class="btn btn-red" type="button" onclick="detectPhone()">
+        Detect My Phone
+      </button>
+      <p id="detectStatus" class="status"></p>
 
-<button type="button" onclick="detectPhone()">
-DETECT MY PHONE
-</button>
+      <div class="section-divider">
+        <h2>🎯 Customize Sensitivity</h2>
+        <div id="slidersContainer"></div>
 
-<p id="detectStatus" style="color:#aaa"></p>
+        <button class="btn btn-red" type="button" onclick="updateSettings()">
+          Update Settings
+        </button>
+        <button class="btn btn-red" type="button" onclick="copySettings()">
+          Copy Settings
+        </button>
+        <button class="btn btn-dark" type="button" onclick="saveSettings()">
+          Save Settings
+        </button>
 
-<h3>🎯 Customize Sensitivity</h3>
+        <p id="actionStatus" class="status"></p>
+        <div id="summaryBox" class="summary-box"></div>
+      </div>
+    </div>
 
-{% for name in names %}
-<div class="setting">
-<label>{{name}}:
-<span class="value" id="v{{loop.index0}}">
-{{values[loop.index0]}}</span></label>
-<input type="range" min="0" max="200"
- name="s{{loop.index0}}" value="{{values[loop.index0]}}"
- oninput="updateValue({{loop.index0}},this.value)">
-</div>
-{% endfor %}
+    <div class="card tips">
+      <h3>💡 Training Tips</h3>
+      <p>• Test one adjustment at a time.</p>
+      <p>• Try different values in training mode.</p>
+      <p>• Keep settings that feel comfortable.</p>
+      <p>• Use the FPS setting supported by your device.</p>
+    </div>
 
-<button type="submit">UPDATE SETTINGS</button>
-</form>
+    <p class="footer">Fan-made recommendation app. Not affiliated with Garena.</p>
+  </main>
 
-<button onclick="copySettings()">COPY SETTINGS</button>
-<button class="secondary" onclick="saveSettings()">SAVE SETTINGS</button>
-<button class="secondary" onclick="loadSettings()">LOAD SAVED SETTINGS</button>
-<button class="secondary" onclick="resetSettings()">RESET SETTINGS</button>
-<p id="message" style="color:#aaa;text-align:center"></p>
-</div>
+  <script>
+    const STORAGE_KEY = "ff_sensitivity_pro_v2";
 
-<div class="card">
-<h3>💡 Training Tips</h3>
-<p>• Test one adjustment at a time.</p>
-<p>• Try different values in training mode.</p>
-<p>• Keep settings that feel comfortable.</p>
-<p>• Use the FPS setting supported by your device.</p>
-</div>
+    const SENSITIVITY_FIELDS = [
+      { key: "general", label: "General", defaultValue: 170 },
+      { key: "redDot", label: "Red Dot", defaultValue: 145 },
+      { key: "scope2x", label: "2X Scope", defaultValue: 156 },
+      { key: "scope4x", label: "4X Scope", defaultValue: 120 },
+      { key: "sniperScope", label: "Sniper Scope", defaultValue: 85 }
+    ];
 
-<p style="text-align:center;color:#888;font-size:12px">
-Fan-made recommendation app. Not affiliated with Garena.
-</p>
-</main>
-
-<script>
-async function detectPhone() {
-  const status = document.getElementById("detectStatus");
-  const phone = document.getElementById("phone");
-
-  status.innerText = "Detecting device...";
-
-  try {
-    let model = "";
-
-    if (navigator.userAgentData) {
-      const info = await navigator.userAgentData
-        .getHighEntropyValues(["model"]);
-      model = info.model || "";
+    function updateSliderUI(slider) {
+      const min = Number(slider.min) || 0;
+      const max = Number(slider.max) || 200;
+      const val = Number(slider.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      slider.style.background =
+        `linear-gradient(to right, #f43f35 0%, #f43f35 ${pct}%, #e5e7eb ${pct}%, #e5e7eb 100%)`;
     }
 
-    if (model) {const names = {
-    "SM-S911B": "Samsung Galaxy S23"
-};
+    function buildSliders(savedValues) {
+      const container = document.getElementById("slidersContainer");
+      container.innerHTML = "";
 
-const friendlyName = names[model] || model;
-phone.value = friendlyName;
-status.innerText = "Detected: " + friendlyName;
-    } else {
-      status.innerText = "Enter phone model manually.";
+      SENSITIVITY_FIELDS.forEach((field) => {
+        const value =
+          savedValues && typeof savedValues[field.key] === "number"
+            ? savedValues[field.key]
+            : field.defaultValue;
+
+        const group = document.createElement("div");
+        group.className = "slider-group";
+
+        const labelRow = document.createElement("div");
+        labelRow.className = "slider-label";
+        labelRow.innerHTML =
+          `<span>${field.label}:</span><span class="slider-value" id="val-${field.key}">${value}</span>`;
+
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = "200";
+        slider.value = String(value);
+        slider.id = `slider-${field.key}`;
+        slider.addEventListener("input", () => {
+          document.getElementById(`val-${field.key}`).innerText = slider.value;
+          updateSliderUI(slider);
+        });
+
+        updateSliderUI(slider);
+        group.appendChild(labelRow);
+        group.appendChild(slider);
+        container.appendChild(group);
+      });
     }
-  } catch (error) {
-    status.innerText = "Manual entry required.";
-  }
-}
-function updateValue(i,value) {
- document.getElementById("v"+i).innerText=value;
-}
 
-function getValues() {
- return Array.from({length:6},(_,i)=>
- document.querySelector('[name="s'+i+'"]').value);
-}
+    function getCurrentSettings() {
+      const phone = document.getElementById("phone").value.trim() || "Custom Device";
+      const values = {};
+      SENSITIVITY_FIELDS.forEach((field) => {
+        values[field.key] = Number(document.getElementById(`slider-${field.key}`).value);
+      });
+      return { phone, values };
+    }
 
-function setValues(values) {
- values.forEach((v,i)=>{
- let slider=document.querySelector('[name="s'+i+'"]');
- slider.value=v;
- updateValue(i,v);
- });
-}
+    function formatSettingsText(data) {
+      const lines = [
+        "FF Sensitivity Pro",
+        `Device: ${data.phone}`
+      ];
+      SENSITIVITY_FIELDS.forEach((field) => {
+        lines.push(`${field.label}: ${data.values[field.key]}`);
+      });
+      return lines.join("\n");
+    }
 
-function copySettings() {
- let values=getValues();
- let text="FF Sensitivity Pro\\n";
- {% for name in names %}
- text += "{{name}}: "+values[{{loop.index0}}]+"\\n";
- {% endfor %}
- if(navigator.clipboard) {
- navigator.clipboard.writeText(text)
- .then(()=>message("Settings copied!"))
- .catch(()=>message(text));
- } else {
- message(text);
- }
-}
+    function showStatus(msg) {
+      document.getElementById("actionStatus").innerText = msg;
+    }
 
-function saveSettings() {
- localStorage.setItem("ffSettings",JSON.stringify(getValues()));
- message("Settings saved on this phone!");
-}
+    function updateSettings() {
+      const data = getCurrentSettings();
+      const box = document.getElementById("summaryBox");
+      box.innerText = formatSettingsText(data);
+      box.style.display = "block";
+      showStatus(`Updated settings for ${data.phone}.`);
+    }
 
-function loadSettings() {
- let saved=localStorage.getItem("ffSettings");
- if(saved) {
- setValues(JSON.parse(saved));
- message("Saved settings loaded!");
- } else {
- message("No saved settings found.");
- }
-}
+    async function copySettings() {
+      const text = formatSettingsText(getCurrentSettings());
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+        showStatus("Settings copied to clipboard.");
+      } catch (err) {
+        showStatus("Could not copy automatically. Tap Update Settings and copy manually.");
+      }
+    }
 
-function resetSettings() {
- setValues([170,160,145,120,85,100]);
- message("Values reset.");
-}
+    function saveSettings() {
+      const data = getCurrentSettings();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        showStatus(`Saved settings for ${data.phone} on this device.`);
+      } catch (err) {
+        showStatus("Browser blocked saving settings in this mode.");
+      }
+    }
 
-function message(text) {
- document.getElementById("message").innerText=text;
-}
-</script>
+    async function detectPhone() {
+      const status = document.getElementById("detectStatus");
+      const phone = document.getElementById("phone");
+      status.innerText = "Detecting device...";
+
+      try {
+        let model = "";
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          const info = await navigator.userAgentData.getHighEntropyValues(["model"]);
+          model = info.model || "";
+        }
+
+        if (model) {
+          const names = {
+            "SM-S911B": "Samsung Galaxy S23"
+            // Add more model codes here, e.g. "CODE": "Device Name"
+          };
+          const friendlyName = names[model] || model;
+          phone.value = friendlyName;
+          status.innerText = "Detected: " + friendlyName;
+        } else {
+          status.innerText = "Could not detect device model. Please type it manually.";
+        }
+      } catch (err) {
+        status.innerText = "Device detection failed. Please type it manually.";
+      }
+    }
+
+    (function init() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {
+        saved = null;
+      }
+
+      if (saved && saved.phone) {
+        document.getElementById("phone").value = saved.phone;
+      }
+      buildSliders(saved ? saved.values : null);
+    })();
+  </script>
 </body>
 </html>
