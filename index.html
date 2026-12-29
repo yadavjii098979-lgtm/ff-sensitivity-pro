@@ -6,6 +6,11 @@
   <title>FF Sensitivity Pro</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FF Sensi Pro" />
   <meta name="theme-color" content="#ff3b30" />
   <style>
     * {
@@ -336,7 +341,7 @@
   <main>
     <header>
       <h1>🔥 FF SENSITIVITY PRO</h1>
-      <p class="subtitle">Version 3 • Smart Sensitivity Tuner</p>
+      <p class="subtitle">Version 4 • Smart Sensitivity Tuner</p>
     </header>
 
     <div class="card">
@@ -456,7 +461,8 @@
       { key: "redDot", label: "Red Dot", defaultValue: 145 },
       { key: "scope2x", label: "2X Scope", defaultValue: 156 },
       { key: "scope4x", label: "4X Scope", defaultValue: 120 },
-      { key: "sniperScope", label: "Sniper Scope", defaultValue: 85 }
+      { key: "sniperScope", label: "Sniper Scope", defaultValue: 85 },
+      { key: "freeLook", label: "Free Look", defaultValue: 130 }
     ];
 
     const EXACT_MODELS = {
@@ -583,31 +589,31 @@
     };
 
     const PLAYSTYLE_BASE = {
-      onetap:   { vals: [186, 162, 148, 126, 82], fireBtn: 46 },
-      balanced: { vals: [172, 150, 142, 122, 78], fireBtn: 50 },
-      rusher:   { vals: [192, 168, 152, 128, 85], fireBtn: 52 },
-      sniper:   { vals: [164, 140, 132, 112, 66], fireBtn: 50 }
+      onetap:   { vals: [186, 162, 148, 126, 82, 140], fireBtn: 46 },
+      balanced: { vals: [172, 150, 142, 122, 78, 135], fireBtn: 50 },
+      rusher:   { vals: [192, 168, 152, 128, 85, 150], fireBtn: 52 },
+      sniper:   { vals: [164, 140, 132, 112, 66, 125], fireBtn: 50 }
     };
 
     const RAM_OFFSETS = {
-      high: { vals: [0, 0, 0, 0, 0], fireBtn: 0, graphics: "Ultra + High FPS" },
-      mid:  { vals: [5, 4, 3, 3, 2], fireBtn: 1, graphics: "Standard + High FPS" },
-      low:  { vals: [10, 8, 7, 6, 4], fireBtn: 2, graphics: "Smooth + High FPS" }
+      high: { vals: [0, 0, 0, 0, 0, 0], fireBtn: 0, graphics: "Ultra + High FPS" },
+      mid:  { vals: [5, 4, 3, 3, 2, 3], fireBtn: 1, graphics: "Standard + High FPS" },
+      low:  { vals: [10, 8, 7, 6, 4, 5], fireBtn: 2, graphics: "Smooth + High FPS" }
     };
 
     const HZ_OFFSETS = {
-      "120": [0, 0, 0, 0, 0],
-      "90":  [3, 2, 2, 2, 1],
-      "60":  [6, 5, 4, 3, 2]
+      "120": [0, 0, 0, 0, 0, 0],
+      "90":  [3, 2, 2, 2, 1, 2],
+      "60":  [6, 5, 4, 3, 2, 4]
     };
 
     const SCREEN_OFFSETS = {
-      compact:  { vals: [4, 3, 2, 2, 1], fireBtn: -2 },
-      standard: { vals: [0, 0, 0, 0, 0], fireBtn: 0 },
-      large:    { vals: [-3, -2, -2, -2, -1], fireBtn: 2 }
+      compact:  { vals: [4, 3, 2, 2, 1, 2], fireBtn: -2 },
+      standard: { vals: [0, 0, 0, 0, 0, 0], fireBtn: 0 },
+      large:    { vals: [-3, -2, -2, -2, -1, -2], fireBtn: 2 }
     };
 
-    const IOS_OFFSETS = [-10, -8, -6, -5, -4];
+    const IOS_OFFSETS = [-10, -8, -6, -5, -4, -5];
 
     let currentMeta = {
       fireButton: null,
@@ -931,7 +937,7 @@
         return;
       }
 
-      const delta = feedback === "overshoot" ? [-6, -5, -4, -3, -2] : [6, 5, 4, 3, 2];
+      const delta = feedback === "overshoot" ? [-6, -5, -4, -3, -2, 0] : [6, 5, 4, 3, 2, 0];
       const nextValues = SENSITIVITY_FIELDS.map((field, i) => {
         const cur = Number(document.getElementById(`slider-${field.key}`).value);
         return clamp(cur + delta[i], 0, 200);
@@ -946,9 +952,9 @@
       box.style.display = "block";
 
       if (feedback === "overshoot") {
-        showStatus("Lowered slightly for better head control (General -6, Red Dot -5). Try again in Training!");
+        showStatus("Lowered slightly for better head control (General -6, Red Dot -5; Free Look unchanged). Try again in Training!");
       } else {
-        showStatus("Raised slightly for faster drag pull (General +6, Red Dot +5). Try again in Training!");
+        showStatus("Raised slightly for faster drag pull (General +6, Red Dot +5; Free Look unchanged). Try again in Training!");
       }
     }
 
