@@ -1,0 +1,19 @@
+{
+  "name": "FF Sensitivity Pro",
+  "short_name": "FF Sensi Pro",
+  "description": "Custom Free Fire sensitivity settings tool that works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101014",
+  "theme_color": "#ff3b30",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
