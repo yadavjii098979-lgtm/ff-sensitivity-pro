@@ -1,4 +1,4 @@
-const CACHE_NAME = "ff-sensitivity-pro-v4";
+const CACHE_NAME = "ff-sensitivity-pro-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,6 +29,12 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("fetch", (event) => {
