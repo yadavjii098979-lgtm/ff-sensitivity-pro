@@ -1,13 +1,18 @@
 {
-  "patchVersion": "Dec 2026 (v6.0)",
-  "updatedAt": "2026-12-29",
-  "patchNote": "Stock DPI baseline tuned for current Free Fire / Free Fire MAX feel. Edit globalOffset or deviceOverrides on GitHub to push new updates to all users automatically.",
+  "patchVersion": "OB56 • FF India & MAX",
+  "obNumber": 56,
+  "gameEditions": [
+    "Free Fire India",
+    "Free Fire MAX"
+  ],
+  "updatedAt": "2026-12-30",
+  "patchNote": "OB56 (Dec 16, 2026) made no sensitivity or aim changes. Updated baseline aligns balanced/one-tap/rusher Red Dot & scopes with current 0–200 FF India & MAX guides (stock DPI).",
   "globalOffset": [
     0,
-    0,
-    0,
-    0,
-    0,
+    8,
+    4,
+    6,
+    2,
     0
   ],
   "iosExtraOffset": [
